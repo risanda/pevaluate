@@ -39,7 +39,7 @@ const T = {
     remind_stay: "Volver", remind_go: "Seguir sin marcar", remind_never: "Seguir y no volver a avisar",
     help_text: [
       ["Qué es", "<p>Una página local para revisar la corrección: nada sale de este ordenador. Los cambios se guardan directamente en los ficheros de resultados (los mismos que editaría un agente), así que las herramientas siguen funcionando igual.</p>"],
-      ["Secciones", "<ul><li><strong>Resumen:</strong> notas, progreso de la revisión, preguntas y estudiantes, y la lista de clase (quién no tiene examen o entrega).</li><li><strong>Preguntas</strong> (exámenes): el enunciado, la respuesta esperada y la rúbrica, y la respuesta de cada estudiante con su recorte del escaneo.</li><li><strong>Estudiantes:</strong> todas las respuestas de un estudiante; en un examen escaneado, también su hoja de test y quién es (si se leyó mal el nombre o el ID).</li><li><strong>Entregas</strong> (prácticas): los ficheros a la izquierda y la nota y el comentario a la derecha; los bordes entre paneles se arrastran, y la rúbrica puede ir a la derecha, debajo u oculta.</li><li><strong>Por revisar:</strong> lo que el corrector marcó con avisos (baja confianza, texto cortado o fuera del recuadro…) y aún no has revisado.</li></ul>"],
+      ["Secciones", "<ul><li><strong>Resumen:</strong> notas, progreso de la revisión, preguntas y estudiantes, y la lista de clase (quién no tiene examen o entrega).</li><li><strong>Preguntas</strong> (exámenes): el enunciado, la respuesta esperada y la rúbrica, y la respuesta de cada estudiante con su recorte del escaneo.</li><li><strong>Estudiantes:</strong> todas las respuestas de un estudiante; en un examen escaneado, también su hoja de test y quién es (si se leyó mal el nombre o el ID). Al pulsar una pregunta del test, se abre a la derecha, con su respuesta marcada.</li><li><strong>Entregas</strong> (prácticas): los ficheros a la izquierda y la nota y el comentario a la derecha; los bordes entre paneles se arrastran, y la rúbrica puede ir a la derecha, debajo u oculta.</li><li><strong>Por revisar:</strong> lo que el corrector marcó con avisos (baja confianza, texto cortado o fuera del recuadro…) y aún no has revisado.</li></ul>"],
       ["Editar", "<ul><li>Cambia la puntuación o el comentario y pulsa <strong>Guardar</strong> (o <span class='kbd'>Ctrl+Enter</span> en el comentario). El comentario lo lee el estudiante: la vista previa lo muestra como lo verá.</li><li>El original del modelo se conserva y se muestra debajo cuando has cambiado algo.</li><li>En el test, cambia la letra leída desde el menú; las letras son las del modelo de cada estudiante.</li><li>En las prácticas en grupo, edita los integrantes (uno por línea): todos reciben la misma nota y el mismo comentario.</li></ul>"],
       ["Revisada", "<p>Marca cada respuesta o entrega como <strong>Revisada</strong> cuando la hayas comprobado. No cambia la nota: solo sirve para saber qué falta. Guardar un cambio la marca sola.</p>"],
       ["Reconstruir", "<p>Las notas finales, los PDF de los estudiantes y los ficheros para subir se generan a partir de lo que editas. Cuando el aviso amarillo diga que hay cambios pendientes, pulsa <strong>Reconstruir</strong>. No se vuelve a llamar al modelo ni a leer los escaneos.</p>"],
@@ -49,6 +49,8 @@ const T = {
     show_label: "Mostrar", sort_label: "Orden", mark_shown: "Marcar las {n} mostradas como revisadas",
     mark_shown_title: "Marca como revisadas todas las respuestas que se ven ahora con el filtro elegido (no cambia ninguna nota).",
     ctrl_enter: "Ctrl+Enter guarda", confidence: "confianza", confidence_title: "Confianza del corrector en su lectura y nota (0–1); por debajo de 0,75 se marca para revisar.",
+    close: "Cerrar", open_in_questions: "Ver en Preguntas", its_answer: "su respuesta",
+    options_of_model: "Opciones como en su examen (modelo {m})",
     model_short: "Modelo", scan_page: "Modelo de examen · empieza en la página {p} del escaneo",
     change_student_help: "Si el nombre o el ID se leyeron mal del escaneo, corrígelos aquí (puedes elegir un nombre de la lista de clase). Las notas ya puestas se mantienen.",
     first_page: "Ver la primera página escaneada (cabecera)",
@@ -100,7 +102,7 @@ const T = {
     remind_stay: "Go back", remind_go: "Continue without marking", remind_never: "Continue and don't remind me again",
     help_text: [
       ["What this is", "<p>A local page to review the correction: nothing leaves this computer. Changes go straight to the result files (the same an agent would edit), so the tools keep working as before.</p>"],
-      ["Sections", "<ul><li><strong>Overview:</strong> marks, review progress, questions and students, and the class list (who has no exam or submission).</li><li><strong>Questions</strong> (exams): the statement, expected answer and rubric, and every student's answer with its scan crop.</li><li><strong>Students:</strong> all of a student's answers; for a scanned exam, also the answer sheet and who the student is (if the name or ID was misread).</li><li><strong>Submissions</strong> (lab work): files on the left, mark and feedback on the right; drag the borders between panes, and put the rubric on the right, below or hidden.</li><li><strong>To review:</strong> what the grader flagged (low confidence, cut text, writing outside the box…) and you have not reviewed yet.</li></ul>"],
+      ["Sections", "<ul><li><strong>Overview:</strong> marks, review progress, questions and students, and the class list (who has no exam or submission).</li><li><strong>Questions</strong> (exams): the statement, expected answer and rubric, and every student's answer with its scan crop.</li><li><strong>Students:</strong> all of a student's answers; for a scanned exam, also the answer sheet and who the student is (if the name or ID was misread). Clicking a multiple-choice question opens it on the right, with their answer marked.</li><li><strong>Submissions</strong> (lab work): files on the left, mark and feedback on the right; drag the borders between panes, and put the rubric on the right, below or hidden.</li><li><strong>To review:</strong> what the grader flagged (low confidence, cut text, writing outside the box…) and you have not reviewed yet.</li></ul>"],
       ["Editing", "<ul><li>Change the score or the feedback and press <strong>Save</strong> (or <span class='kbd'>Ctrl+Enter</span> in the feedback). Students read the feedback: the preview shows it as they will.</li><li>The model's original is kept and shown below once you change something.</li><li>In multiple choice, change the letter read from the menu; letters are those of each student's model.</li><li>In group work, edit the members (one per line): all of them get the same mark and feedback.</li></ul>"],
       ["Reviewed", "<p>Tick <strong>Reviewed</strong> once you have checked an answer or submission. It does not change the mark: it only tracks what is left. Saving a change ticks it.</p>"],
       ["Rebuild", "<p>Final marks, student PDFs and upload files are built from what you edit. When the yellow banner says there are pending changes, press <strong>Rebuild</strong>. The model is not called again and the scans are not read again.</p>"],
@@ -110,6 +112,8 @@ const T = {
     show_label: "Show", sort_label: "Order", mark_shown: "Mark the {n} shown as reviewed",
     mark_shown_title: "Marks as reviewed every answer shown now with the chosen filter (no mark changes).",
     ctrl_enter: "Ctrl+Enter saves", confidence: "confidence", confidence_title: "The grader's confidence in its reading and grade (0–1); below 0.75 it is flagged for review.",
+    close: "Close", open_in_questions: "Open in Questions", its_answer: "their answer",
+    options_of_model: "Options as in their exam (model {m})",
     model_short: "Model", scan_page: "Exam model · starts on page {p} of the scan",
     change_student_help: "If the name or ID was misread from the scan, fix it here (you can pick a name from the class list). The grades are kept.",
     first_page: "See the first scanned page (header)",
@@ -285,7 +289,7 @@ function sortable(table) {
 // --- Shell -----------------------------------------------------------------------------------------
 function route() {
   const parts = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
-  return { view: parts[0] || "", arg: parts.slice(1).join("/") };
+  return { view: parts[0] || "", arg: parts.slice(1).join("/"), parts: parts.slice(1) };
 }
 
 function renderShell() {
@@ -382,14 +386,26 @@ function render(scrollTop = true) {
   }
   const views = M.kind === "lab"
     ? { "": labOverview, sub: (a) => submissionView(a), s: (a) => a ? labStudentView(a) : labStudents(), review: labReview, help: helpView }
-    : { "": examOverview, q: (a) => a ? questionView(a) : questionsTable(), s: (a) => a ? studentView(a) : studentsTable(), review: reviewView, help: helpView };
-  main.innerHTML = (views[r.view] || views[""])(r.arg);
+    : { "": examOverview, q: (a) => a ? questionView(a) : questionsTable(),
+        s: (a, r) => !a ? studentsTable() : r.parts.length > 1 ? studentView(r.parts[0], r.parts[1]) : studentView(a),
+        review: reviewView, help: helpView };
+  // A pane that keeps its scroll across re-renders of the same page (e.g. a student's list while
+  // their questions open on the right).
+  const keptEl = main.querySelector("[data-keep-scroll]");
+  const kept = keptEl ? { id: keptEl.dataset.keepScroll, top: keptEl.scrollTop } : null;
+  main.innerHTML = (views[r.view] || views[""])(r.arg, r);
   main.classList.toggle("wide", !!main.querySelector("[data-panes], [data-wide]"));
   bind(main);
   bindLayout(main);
   bindCardGutters(main);
   typeset(main);
-  if (scrollTop) window.scrollTo(0, 0);
+  const same = kept && [...main.querySelectorAll("[data-keep-scroll]")].find((el) => el.dataset.keepScroll === kept.id);
+  if (same) same.scrollTop = kept.top;
+  else {
+    if (scrollTop) window.scrollTo(0, 0);
+    const selected = main.querySelector("[data-pane] tr.selected");
+    if (selected) selected.scrollIntoView({ block: "center" });
+  }
 }
 
 // --- Exam: overview ----------------------------------------------------------------------------------
@@ -455,12 +471,20 @@ function rosterPanel() {
 }
 
 // --- Exam: one question ------------------------------------------------------------------------------
-function statementBlock(q) {
+// With ``model``, the options in the order and with the letters of that model, and ``chosen`` (a letter
+// of that model) marked as the student's answer.
+function statementBlock(q, { model = null, chosen = "" } = {}) {
   const s = q.stats || {};
   const total = (s.n || 0) || 1;
-  const options = q.options.length ? `<ul class="options">${q.options.map((o, i) => {
+  const letters = model && q.letters && q.letters[model];
+  const order = letters ? Object.keys(letters).sort().map((l) => [l, letters[l]]) : q.options.map((o, i) => [o.letter, i]);
+  const options = q.options.length ? `<ul class="options">${order.map(([letter, i]) => {
+    const o = q.options[i];
     const n = (s.counts || [])[i] || 0;
-    return `<li class="${o.correct ? "correct" : ""}"><strong>${esc(o.letter)}</strong><span>${o.text_html}</span>
+    const mine = !!chosen && chosen === letter;
+    const cls = [o.correct ? "correct" : "", mine ? "chosen" : "", mine && !o.correct ? "wrong" : ""].filter(Boolean).join(" ");
+    return `<li class="${cls}"><strong>${esc(letter)}</strong><span>${o.text_html}${mine
+        ? ` <span class="badge ${o.correct ? "good" : "bad"}">${esc(L.its_answer)}</span>` : ""}</span>
       <span title="${n}"><span class="barbox"><span class="bar" style="display:block;width:${Math.round(100 * n / total)}%"></span></span>
       <span class="small muted">${n} · ${pct(n / total)}</span></span></li>`;
   }).join("")}</ul>` : "";
@@ -470,10 +494,12 @@ function statementBlock(q) {
   const stats = q.type === "mc"
     ? `${esc(L.correct)}: ${pct(s.p_correct)} · ${esc(L.blank)}: ${s.blank ?? 0} · ${esc(L.discrimination)}: ${s.discrimination ?? "–"}`
     : `${esc(L.mean_score)}: ${fmt(s.mean)} / ${fmt(q.points)} · ${esc(L.full)}: ${s.full ?? 0} · ${esc(L.zero)}: ${s.zero ?? 0} · ${esc(L.edited)}: ${s.edited ?? 0}`;
-  return `<div class="panel"><div class="toolbar"><strong>${esc(L.question)} ${esc(q.number)}</strong> ${numbers} ${void_}
+  const modelNote = letters && new Set(M.students.map((x) => x.model_id)).size > 1
+    ? `<p class="muted small">${esc(L.options_of_model.replace("{m}", model))}</p>` : "";
+  return `<div class="panel"><div class="toolbar"><strong>${esc(L.question)} ${esc((model && q.numbers && q.numbers[model]) || q.number)}</strong> ${numbers} ${void_}
       <span class="badge">${esc(q.type === "mc" ? L.mc : L.open)} · ${fmt(q.points)} ${esc(L.points).toLowerCase()}</span>
       <span class="spacer"></span><span class="muted small">${stats}</span></div>
-    <div class="statement">${q.text_html}${q.image ? `<img class="scan" src="${q.image}" alt="">` : ""}</div>${options}
+    <div class="statement">${q.text_html}${q.image ? `<img class="scan" src="${q.image}" alt="">` : ""}</div>${options}${modelNote}
     ${q.expected_html || q.rubric_html || q.explanation_html ? `<div class="cols">
       ${q.expected_html ? `<div><h3>${esc(L.expected)}</h3>${q.expected_html}</div>` : ""}
       ${q.rubric_html ? `<div><h3>${esc(L.rubric)}</h3>${q.rubric_html}</div>` : ""}
@@ -672,7 +698,7 @@ function studentPager(s) {
     <span style="flex:1"></span>${M.answers.some((a) => a.type === "open") ? rubricModeSelect() : ""}</div>`;
 }
 
-function studentView(key) {
+function studentView(key, questionKey = null) {
   const s = M.S[key];
   if (!s) return `<p>${esc(L.student)} ${esc(key)}?</p>`;
   const answers = M.answers.filter((a) => a.student === key);
@@ -693,7 +719,7 @@ function studentView(key) {
         const q = M.Q[a.question];
         const text = plainText(q.text_html);
         const void_ = q.voided ? ` <span class="badge warn">${esc(q.voided === "all" ? L.voided_all : L.voided_nicely)}</span>` : "";
-        return `<tr><td class="num">${esc(a.number)}</td><td><a href="#/q/${encodeURIComponent(q.key)}">${esc(text.slice(0, 90))}${text.length > 90 ? "…" : ""}</a>${void_}</td>
+        return `<tr class="${q.key === questionKey ? "selected" : ""}"><td class="num">${esc(a.number)}</td><td><a href="${studentQuestionHref(s, q.key)}">${esc(text.slice(0, 90))}${text.length > 90 ? "…" : ""}</a>${void_}</td>
           <td class="ans">${mcSelect(a, q, s)}</td><td class="${a.letter ? (a.correct ? "correct-cell" : "wrong-cell") : ""}">${esc(a.correct_letter)}</td>
           <td class="num">${fmt(a.score)}</td></tr>`;
       }).join("")}</tbody></table></div>` : "";
@@ -722,10 +748,37 @@ function studentView(key) {
       <div class="pane" data-pane="corrections" style="flex-basis:${(100 * (layout.corrections || 45) / total).toFixed(2)}%"><div class="pane-scroll">
         ${header}${editStudent}${filterBar(false)}${applyFilter(opens).map((a) => openCard(a, { question: true, images: false })).join("")}</div></div></div>`;
   }
-  return `<div data-wide>${studentPager(s)}${header}
+  const content = `${header}
     ${editStudent}
     ${s.sheet ? `<details class="panel"><summary>${esc(hasMc ? L.answer_sheet : L.first_page)}</summary><a href="${s.sheet}" target="_blank" rel="noopener"><img class="scan" loading="lazy" src="${s.sheet}" alt=""></a></details>` : ""}
-    ${mcTable}${opens.length ? `<h2>${esc(L.open_part)}</h2>${filterBar(false)}${applyFilter(opens).map((a) => openCard(a, { question: true })).join("")}` : ""}</div>`;
+    ${mcTable}${opens.length ? `<h2>${esc(L.open_part)}</h2>${filterBar(false)}${applyFilter(opens).map((a) => openCard(a, { question: true })).join("")}` : ""}`;
+  const q = questionKey && M.Q[questionKey];
+  if (!q) return `<div data-wide>${studentPager(s)}${content}</div>`;
+  // A question clicked in the list: the student on the left, the question on the right.
+  const layout = pref("sqlayout", { student: 50, question: 50 });
+  const total = (layout.student || 50) + (layout.question || 50);
+  return `${studentPager(s)}<div class="panes" data-panes="sqlayout">
+    <div class="pane" data-pane="student" style="flex-basis:${(100 * (layout.student || 50) / total).toFixed(2)}%"><div class="pane-scroll" data-keep-scroll="student:${esc(s.key)}">${content}</div></div>
+    <div class="gutter" data-gutter="0" role="separator" aria-orientation="vertical" title="${esc(L.drag)}"></div>
+    <div class="pane" data-pane="question" style="flex-basis:${(100 * (layout.question || 50) / total).toFixed(2)}%"><div class="pane-scroll">${studentQuestion(s, q, mcs)}</div></div></div>`;
+}
+
+function studentQuestionHref(s, questionKey) {
+  return `#/s/${encodeURIComponent(s.key)}/${encodeURIComponent(questionKey)}`;
+}
+
+// The question opened from a student's list: as the Questions view shows it, with the options as the
+// student's model printed them and their answer marked; arrows to the previous and next question.
+function studentQuestion(s, q, mcs) {
+  const a = M.answers.find((x) => x.student === s.key && x.question === q.key);
+  const i = mcs.findIndex((x) => x.question === q.key);
+  const prev = i > 0 ? mcs[i - 1] : null, next = i >= 0 ? mcs[i + 1] : null;
+  const arrow = (x, label) => x
+    ? `<a class="step" href="${studentQuestionHref(s, x.question)}" title="${esc(L.question)} ${esc(x.number)}">${label}</a>` : `<span class="muted">${label}</span>`;
+  return `<div class="subbar">${arrow(prev, "←")}${arrow(next, "→")}
+      <span class="spacer" style="flex:1"></span><a class="small" href="#/q/${encodeURIComponent(q.key)}">${esc(L.open_in_questions)}</a>
+      <a class="close" href="#/s/${encodeURIComponent(s.key)}" title="${esc(L.close)}" aria-label="${esc(L.close)}">✕</a></div>
+    ${statementBlock(q, a && a.type === "mc" ? { model: s.model_id, chosen: a.letter } : {})}`;
 }
 
 // --- Exam: to review -----------------------------------------------------------------------------------
