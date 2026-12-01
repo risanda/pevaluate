@@ -62,6 +62,7 @@ tr:hover td { background: var(--accent-soft); }
 .badge.edited { background: var(--edited-soft); color: var(--edited); }
 .badge.accent { background: var(--accent-soft); color: var(--accent); }
 .statement { font-size: 1.02em; }
+.statement img:not(.scan), .options img { max-width: 100%; height: auto; }
 .statement pre, .feedback pre, .response pre { background: var(--bg); padding: .5rem; overflow-x: auto; border-radius: 6px; }
 .options { list-style: none; padding: 0; margin: .5rem 0; }
 .options li { display: grid; grid-template-columns: 1.6rem 1fr 9rem; gap: .5rem; align-items: center; padding: .25rem .4rem; border-radius: 6px; }

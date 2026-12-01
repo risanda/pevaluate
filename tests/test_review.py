@@ -3,6 +3,7 @@ fields a teacher may edit), and the local server (token, files behind tokens, JS
 All names and IDs are fictitious."""
 import csv
 import json
+import re
 import threading
 import urllib.error
 import urllib.request
@@ -12,7 +13,7 @@ import pytest
 import yaml
 
 from autocorrect.review import edits
-from autocorrect.review.data import detect_config, file_version, load_review
+from autocorrect.review.data import Files, detect_config, file_version, load_questions, load_review
 from autocorrect.review.server import ReviewServer, open_answers_pending
 
 MC_OPTIONS = ["Jurídica", "Didáctica", "Semántica", "Técnica"]  # "Didáctica" is the right one
@@ -149,6 +150,24 @@ def lab(tmp_path):
               "grader": {"model": "claude", "mark": 7.5, "feedback": "1. Diagrama: 1/1.\n2. Consultas: 0.5/1. Falta una."}}
     (feedback / "feedback_Lucia_1a2b3c4d.yaml").write_text(yaml.safe_dump(record, allow_unicode=True, sort_keys=False), encoding="utf-8")
     return detect_config([str(feedback)], roster=str(root))
+
+
+def test_question_images_given_as_file_uris_are_served(tmp_path):
+    """pexams writes the images of the exported questions as file:// URIs (spaces and all), which
+    the browser does not load from the app's http page: they are served behind a token instead."""
+    figure = tmp_path / "mis figuras" / "polos.png"
+    figure.parent.mkdir()
+    figure.write_bytes(b"\x89PNG fake")
+    exam_dir = tmp_path / "exam"
+    exam_dir.mkdir()
+    question = {"id": 1, "original_id": "q_polos", "question_type": "multiple_choice", "points": 1.0,
+                "text": f"El sistema:\n\n![w:46mm center|Polos y ceros]({figure.as_uri()})",
+                "options": [{"text": t, "is_correct": t == "Estable"} for t in ("Estable", "Inestable")]}
+    (exam_dir / "exam_model_1_questions.json").write_text(json.dumps({"questions": [question]}), encoding="utf-8")
+    files = Files()
+    questions, _ = load_questions(str(exam_dir), files)
+    src = re.search(r'<img[^>]*src="([^"]+)"', questions["q_polos"]["text_html"]).group(1)
+    assert src.startswith("/f/") and files.by_token[src[3:]] == str(figure)
 
 
 def test_lab_groups_files_and_members(lab):

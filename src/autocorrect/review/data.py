@@ -16,6 +16,8 @@ import statistics
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Optional
+from urllib.parse import urlparse
+from urllib.request import url2pathname
 
 import yaml
 
@@ -71,10 +73,15 @@ def file_version(path: Optional[str]) -> str:
 
 
 def resolve(path, bases) -> str:
-    """An existing absolute path for ``path`` (absolute, or relative to one of ``bases``), else ''."""
+    """An existing absolute path for ``path`` (absolute, a ``file://`` URI, or relative to one of
+    ``bases``), else ''. pexams writes the images of the exported questions as ``file://`` URIs,
+    which the browser does not load from the app's page: they must be served like any other file."""
     if not path:
         return ""
-    candidate = Path(str(path))
+    text = str(path)
+    if text.startswith("file:"):
+        text = url2pathname(urlparse(text).path)
+    candidate = Path(text)
     if candidate.is_absolute():
         return str(candidate) if candidate.exists() else ""
     for base in bases:
