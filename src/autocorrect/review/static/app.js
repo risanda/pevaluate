@@ -138,6 +138,46 @@ const pct = (x) => (x === null || x === undefined) ? "–" : `${Math.round(100 *
 const byKey = (list) => Object.fromEntries(list.map((x) => [x.key, x]));
 const median = (v) => { if (!v.length) return null; const s = [...v].sort((a, b) => a - b); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const plainText = (html) => { const d = document.createElement("div"); d.innerHTML = html; return d.textContent.replace(/\s+/g, " ").trim(); };
+// A one-line preview of a statement for the lists: its words and formulas, the formulas kept whole and
+// typeset like the statement (MathJax only processes .arithmatex; display formulas become inline), cut
+// at about ``max`` characters between words or formulas, never inside one. Images and line breaks are
+// left out; DOMParser keeps the statement's images from loading.
+function previewHtml(html, max) {
+  const doc = new DOMParser().parseFromString(`<body>${html || ""}</body>`, "text/html");
+  const out = [];
+  let used = 0, cut = false;
+  const add = (piece, length) => {
+    if (cut) return;
+    if (used > 0 && used + length > max) { cut = true; return; }
+    out.push(piece);
+    used += length;
+  };
+  const walk = (node) => {
+    for (const child of node.childNodes) {
+      if (cut) return;
+      if (child.nodeType === Node.TEXT_NODE) {
+        for (const word of child.textContent.split(/(\s+)/)) {
+          if (/^\s+$/.test(word)) { if (out.length) add(" ", 1); } else if (word) add(esc(word), word.length);
+        }
+      } else if (child.nodeType === Node.ELEMENT_NODE) {
+        const tag = child.tagName.toUpperCase();
+        if (child.classList.contains("arithmatex")) {
+          // Text-size fractions and sums, so that a row stays one line high; a formula counts as the
+          // characters it shows (no commands or braces).
+          const tex = child.textContent.trim().replace(/^\\\[/, "\\(").replace(/\\\]$/, "\\)")
+            .replace(/\\dfrac\b/g, "\\tfrac").replace(/\\displaystyle\b/g, "\\textstyle");
+          const shown = tex.slice(2, -2).replace(/\\[a-zA-Z]+/g, "").replace(/[{}^_\\\s]/g, "").length;
+          add(`<span class="arithmatex">${esc(tex)}</span>`, Math.max(1, shown));
+        } else if (!["IMG", "SVG", "VIDEO", "AUDIO", "SCRIPT", "STYLE"].includes(tag)) {
+          if (/^(P|DIV|LI|BR|H\d|TR|TD|PRE|BLOCKQUOTE)$/.test(tag) && out.length) add(" ", 1);
+          walk(child);
+        }
+      }
+    }
+  };
+  walk(doc.body);
+  return out.join("").replace(/\s+/g, " ").trim() + (cut ? "…" : "");
+}
 const mean = (v) => v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
 
 function status(text, isError = false) {
@@ -410,9 +450,8 @@ function questionsTable(embedded = false) {
     const s = q.stats || {};
     const void_ = q.voided ? ` <span class="badge warn">${esc(q.voided === "all" ? L.voided_all : L.voided_nicely)}</span>` : "";
     const perf = q.type === "mc" ? s.p_correct : (s.mean !== null && s.mean !== undefined && q.points ? s.mean / q.points : null);
-    const text = plainText(q.text_html);
     return `<tr><td class="num" data-v="${parseFloat(q.number) || 0}"><a href="#/q/${encodeURIComponent(q.key)}">${esc(q.number)}</a></td>
-      <td><a href="#/q/${encodeURIComponent(q.key)}">${esc(text.slice(0, 110))}${text.length > 110 ? "…" : ""}</a>${void_}</td>
+      <td><a href="#/q/${encodeURIComponent(q.key)}">${previewHtml(q.text_html, 110)}</a>${void_}</td>
       <td>${esc(q.type === "mc" ? L.mc : L.open)}</td><td class="num">${fmt(q.points)}</td>
       <td class="num" data-v="${perf ?? -1}">${pct(perf)}</td>
       <td class="num">${q.type === "mc" ? (s.blank ?? "–") : (s.zero ?? "–")}</td>
@@ -691,9 +730,8 @@ function studentView(key) {
     <div class="tablewrap"><table class="mcgrid"><thead><tr><th class="num">#</th><th>${esc(L.question)}</th><th>${esc(L.answer)}</th>
       <th>${esc(L.correct)}</th><th class="num">${esc(L.points)}</th></tr></thead><tbody>${mcs.map((a) => {
         const q = M.Q[a.question];
-        const text = plainText(q.text_html);
         const void_ = q.voided ? ` <span class="badge warn">${esc(q.voided === "all" ? L.voided_all : L.voided_nicely)}</span>` : "";
-        return `<tr><td class="num">${esc(a.number)}</td><td><a href="#/q/${encodeURIComponent(q.key)}">${esc(text.slice(0, 90))}${text.length > 90 ? "…" : ""}</a>${void_}</td>
+        return `<tr><td class="num">${esc(a.number)}</td><td><a href="#/q/${encodeURIComponent(q.key)}">${previewHtml(q.text_html, 90)}</a>${void_}</td>
           <td class="ans">${mcSelect(a, q, s)}</td><td class="${a.letter ? (a.correct ? "correct-cell" : "wrong-cell") : ""}">${esc(a.correct_letter)}</td>
           <td class="num">${fmt(a.score)}</td></tr>`;
       }).join("")}</tbody></table></div>` : "";
