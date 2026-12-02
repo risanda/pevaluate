@@ -221,7 +221,11 @@ def load_questions(exam_dir: Optional[str], files: Files) -> tuple[dict, dict]:
 # --- Exams: answers --------------------------------------------------------------------------------
 
 def _void_kind(question: dict, void_all: list, void_nicely: list) -> str:
-    ids = {question["key"], *question["numbers"].values()}
+    """"all", "nicely" or "": how a question is voided. A void is the question's id (its key, the
+    same in every model) or a number, which is that of the first model, as pexams counts it: the
+    models may order the questions differently, and then a number is a different question in each."""
+    numbers = question["numbers"]
+    ids = {question["key"]} | ({str(numbers[sorted(numbers)[0]])} if numbers else set())
     if ids & set(void_all):
         return "all"
     if ids & set(void_nicely):
